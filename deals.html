@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deals & Offers - UAE Public Transport</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      color: #f5f5f5;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      /* REPLACE THE URL BELOW WITH YOUR BACKGROUND IMAGE URL */
+      background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.3)), url("https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920");
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at top, rgba(16, 23, 39, 0.5) 0, rgba(5, 6, 11, 0.65) 40%, rgba(2, 3, 8, 0.75) 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* NAV BAR */
+    .nav-container {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 18px;
+      z-index: 10;
+      pointer-events: auto;
+    }
+
+    .nav-inner {
+      width: 88%;
+      max-width: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 18px;
+    }
+
+    .nav {
+      position: relative;
+      width: 100%;
+      background: rgba(15, 15, 15, 0.9);
+      border-radius: 28px;
+      padding: 10px 18px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 3;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2b9cff, #1557ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      flex-shrink: 0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.05) rotate(5deg);
+      box-shadow: 0 6px 20px rgba(43, 156, 255, 0.5);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-weight: 600;
+      transition: background .18s, transform .12s, color .12s;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input {
+      width: 230px;
+      max-width: 39vw;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 0;
+      outline: none;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      transition: background 0.3s ease, width 0.3s ease;
+    }
+
+    .search-input:focus {
+      background: rgba(255, 255, 255, 0.12);
+      width: 280px;
+    }
+
+    .search-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: grid;
+      place-items: center;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .search-btn:hover {
+      transform: scale(1.1) rotate(15deg);
+      background: rgba(43, 156, 255, 0.3);
+    }
+
+    /* MAIN CONTENT */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      padding: 100px 6% 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    /* HERO SECTION */
+    .hero-section {
+      text-align: center;
+      margin-bottom: 30px;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    .hero-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff, #9ee6ff, #42ffd2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 40px rgba(158, 230, 255, 0.3);
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+      color: #c7d6ff;
+      max-width: 700px;
+      margin: 0 auto 20px;
+      line-height: 1.5;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .hero-badge {
+      font-size: 0.8rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(17, 27, 72, 0.8);
+      color: #d4e5ff;
+      border: 1px solid rgba(132, 181, 255, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: floatUp 0.8s ease-out backwards;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .hero-badge:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(132, 181, 255, 0.4);
+    }
+
+    .hero-badge:nth-child(1) { animation-delay: 0.1s; }
+    .hero-badge:nth-child(2) { animation-delay: 0.2s; }
+    .hero-badge:nth-child(3) { animation-delay: 0.3s; }
+
+    .hero-badge:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 20px rgba(132, 181, 255, 0.4);
+    }
+
+    .hero-badge span {
+      color: #7cf8d5;
+      font-weight: 700;
+    }
+
+    /* Smooth scroll behavior */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Highlight target row when scrolled to */
+    .deals-table tbody tr:target {
+      background: rgba(43, 156, 255, 0.25) !important;
+      animation: highlightRow 1s ease-out;
+    }
+
+    @keyframes highlightRow {
+      0% {
+        background: rgba(43, 156, 255, 0.5);
+      }
+      100% {
+        background: rgba(43, 156, 255, 0.25);
+      }
+    }
+
+    /* DEALS TABLE SECTION */
+    .deals-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      animation: fadeInUp 1s ease-out 0.3s backwards;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .section-title::before,
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(158, 230, 255, 0.5), transparent);
+      max-width: 150px;
+    }
+
+    .section-description {
+      color: #c7d6ff;
+      font-size: 1rem;
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .deals-table-wrapper {
+      background: rgba(6, 9, 22, 0.75);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      animation: slideInScale 1s ease-out 0.5s backwards;
+    }
+
+    .deals-table-header {
+      padding: 25px 30px;
+      background: linear-gradient(135deg, rgba(43, 156, 255, 0.3), rgba(66, 255, 210, 0.3));
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .deals-table-header h2 {
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .deals-table-header h2::before {
+      content: '💰';
+      font-size: 1.5rem;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .deals-table-header .badge {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(0, 255, 179, 0.2);
+      border: 1px solid rgba(158, 255, 222, 0.5);
+      color: #c7ffe8;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .deals-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .deals-table thead {
+      background: rgba(3, 10, 33, 0.9);
+    }
+
+    .deals-table th {
+      padding: 18px 20px;
+      text-align: left;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #a2c3ff;
+      font-weight: 700;
+      border-bottom: 2px solid rgba(132, 181, 255, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .deals-table tbody tr {
+      background: rgba(8, 16, 48, 0.6);
+      border-bottom: 1px solid rgba(105, 137, 191, 0.2);
+      transition: all 0.3s ease;
+      animation: fadeInRow 0.6s ease-out backwards;
+    }
+
+    .deals-table tbody tr:nth-child(even) {
+      background: rgba(5, 11, 34, 0.6);
+    }
+
+    .deals-table tbody tr:hover {
+      background: rgba(43, 156, 255, 0.15);
+      transform: scale(1.01);
+      box-shadow: 0 4px 20px rgba(43, 156, 255, 0.3);
+    }
+
+    .deals-table tbody tr:nth-child(1) { animation-delay: 0.1s; }
+    .deals-table tbody tr:nth-child(2) { animation-delay: 0.2s; }
+    .deals-table tbody tr:nth-child(3) { animation-delay: 0.3s; }
+    .deals-table tbody tr:nth-child(4) { animation-delay: 0.4s; }
+    .deals-table tbody tr:nth-child(5) { animation-delay: 0.5s; }
+    .deals-table tbody tr:nth-child(6) { animation-delay: 0.6s; }
+    .deals-table tbody tr:nth-child(7) { animation-delay: 0.7s; }
+    .deals-table tbody tr:nth-child(8) { animation-delay: 0.8s; }
+
+    .deals-table td {
+      padding: 20px;
+      color: #e5f4ff;
+      vertical-align: middle;
+    }
+
+    .deal-name {
+      font-weight: 600;
+      color: #ffffff;
+      font-size: 1rem;
+    }
+
+    .deal-description {
+      font-size: 0.85rem;
+      color: #b3cafc;
+      margin-top: 5px;
+      opacity: 0.9;
+    }
+
+    .cost-paid {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #9ee6ff;
+    }
+
+    .amount-saved {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #7cf8d5;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .amount-saved::before {
+      content: '💸';
+      font-size: 1.3rem;
+      animation: shake 2s ease-in-out infinite;
+    }
+
+    .savings-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 255, 179, 0.2);
+      border: 1px solid rgba(158, 255, 222, 0.5);
+      color: #7cf8d5;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-left: 8px;
+    }
+
+    .deal-image-placeholder {
+      width: 100%;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7cf8d5;
+      font-size: 0.9rem;
+      /* border: 2px dashed rgba(158, 255, 222, 0.3); REMOVED OUTLINE */
+      margin-top: 10px;
+      transition: all 0.3s ease;
+      overflow: hidden; /* Added to clip image corners */
+    }
+
+    .deal-image-placeholder:hover {
+      background: rgba(255, 255, 255, 0.08);
+      /* border-color: rgba(158, 255, 222, 0.5); REMOVED HOVER OUTLINE */
+    }
+    
+    /* ADDED: Makes sure image covers the box perfectly */
+    .deal-image-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* INFO CARDS SECTION */
+    .info-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-top: 50px;
+      animation: fadeInUp 1s ease-out 0.7s backwards;
+    }
+
+    .info-card {
+      background: rgba(6, 9, 22, 0.75);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+      transition: all 0.4s ease;
+      animation: floatUp 0.8s ease-out backwards;
+    }
+
+    .info-card:nth-child(1) { animation-delay: 0.1s; }
+    .info-card:nth-child(2) { animation-delay: 0.2s; }
+    .info-card:nth-child(3) { animation-delay: 0.3s; }
+
+    .info-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 60px rgba(43, 156, 255, 0.3);
+      border-color: rgba(158, 230, 255, 0.4);
+    }
+
+    .info-card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      display: block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .info-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .info-card p {
+      color: #c7d6ff;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeInRow {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% {
+        filter: brightness(1);
+      }
+      50% {
+        filter: brightness(1.2);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes shake {
+      0%, 100% {
+        transform: rotate(0deg);
+      }
+      25% {
+        transform: rotate(-10deg);
+      }
+      75% {
+        transform: rotate(10deg);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* SEARCH HIGHLIGHT */
+    mark.search-highlight {
+      background-color: #fdf066;
+      color: #000;
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: bold;
+      display: inline;
+      line-height: inherit;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .nav-inner {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .search-input {
+        display: none;
+      }
+
+      .deals-table {
+        font-size: 0.85rem;
+      }
+
+      .deals-table th,
+      .deals-table td {
+        padding: 12px 10px;
+      }
+
+      .info-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title::before,
+      .section-title::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page-shell {
+        padding: 90px 4% 60px;
+      }
+
+      .deals-table-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .deals-table {
+        font-size: 0.75rem;
+      }
+
+      .deal-name {
+        font-size: 0.9rem;
+      }
+
+      .cost-paid,
+      .amount-saved {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body> 
+  <div class="nav-container" aria-hidden="false">
+    <div class="nav-inner">
+      <nav class="nav" role="navigation" aria-label="Main navigation">
+        <div class="nav-left">
+          <div class="logo">LOG</div>
+          <div class="nav-links" role="menubar" aria-label="Primary"> 
+            <a href="home.html">Home</a> 
+            <a href="metro.html" role="menuitem">Metro</a> 
+            <a href="taxi.html" role="menuitem">Taxi</a> 
+            <a href="bus.html" role="menuitem">Bus</a> 
+            <a href="deals.html" role="menuitem">Deals & Offers</a> 
+          </div>
+        </div>
+        
+        <div class="nav-search" role="search">
+          <input class="search-input" placeholder="Search transport topics..." aria-label="Search" />
+          <button class="search-btn" aria-label="Search button">🔍</button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <main class="page-shell">
+    <section class="hero-section">
+      <h1 class="hero-title">Exclusive Deals & Offers</h1>
+      <p class="hero-subtitle">
+        Discover incredible savings on UAE public transport. From daily caps to student discounts, 
+        unlock the best deals and make every journey more affordable.
+      </p>
+      <div class="hero-badges">
+        <a href="#student-discount" class="hero-badge">
+          <span>Up to 50% OFF</span> for Students & Seniors
+        </a>
+        <a href="#daily-cap" class="hero-badge">
+          <span>Daily Caps</span> on Metro, Bus & Tram
+        </a>
+        <a href="#free-travel" class="hero-badge">
+          <span>Free Travel</span> for People of Determination
+        </a>
+      </div>
+    </section>
+
+    <section class="info-cards">
+      <div class="info-card">
+        <span class="info-card-icon">💳</span>
+        <h3>How to Get Your Card</h3>
+        <p>
+          Visit any metro station, bus station, or authorized retailer to purchase your Nol card. 
+          Concession cards require valid ID and proof of eligibility (student ID, senior citizen card, etc.). 
+          Cards can be topped up online or at stations.
+        </p>
+      </div>
+      <div class="info-card">
+        <span class="info-card-icon">⚡</span>
+        <h3>Smart Savings Tips</h3>
+        <p>
+          Combine metro and bus journeys within 30 minutes to maximize savings. Use daily caps 
+          if you travel frequently. Consider monthly or annual passes if you're a daily commuter. 
+          Always tap in and out correctly to ensure proper fare calculation.
+        </p>
+      </div>
+      <div class="info-card">
+        <span class="info-card-icon">📱</span>
+        <h3>Digital Convenience</h3>
+        <p>
+          Manage your Nol card balance, check journey history, and top up instantly through the 
+          official RTA app. Set up auto-top-up to never run out of balance. Track your savings 
+          and optimize your travel patterns with real-time data.
+        </p>
+      </div>
+    </section>
+
+    <section class="deals-section">
+      <div class="section-header">
+        <h2 class="section-title">Current Deals & Savings</h2>
+        <p class="section-description">
+          Compare the best deals available across Dubai and Abu Dhabi's public transport network. 
+          All amounts are in AED and based on typical usage patterns.
+        </p>
+      </div>
+
+      <div class="deals-table-wrapper">
+        <div class="deals-table-header">
+          <h2>UAE Public Transport Deals</h2>
+          <span class="badge">Updated 2025</span>
+        </div>
+        <table class="deals-table">
+          <thead>
+            <tr>
+              <th>Deal</th>
+              <th>Cost Paid</th>
+              <th>Amount Saved</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="daily-cap">
+              <td>
+                <div class="deal-name">Nol Silver Daily Cap</div>
+                <div class="deal-description">Pay-as-you-go smart card with daily spending limit</div>
+                <div class="deal-image-placeholder">
+                  <img src="https://dubairealestate.net/wp-content/uploads/2025/10/nol-card.jpg"
+              </td>
+              <td>
+                <span class="cost-paid">AED 20-22</span>
+                <div style="font-size: 0.8rem; color: #9db2ff; margin-top: 5px;">per day maximum</div>
+              </td>
+              <td>
+                <span class="amount-saved">AED 15-30</span>
+                <span class="savings-badge">Save 40%</span>
+                <div style="font-size: 0.8rem; color: #9db2ff; margin-top: 5px;">vs. unlimited trips</div>
+              </td>
+            </tr>
+            <tr id="student-discount">
+              <td>
+                <div class="deal-name">Student Concession Card</div>
+                <div class="deal-description">50% discount for students on all metro, bus & tram journeys</div>
+                <div class="deal-image-placeholder">
+                  <img src="https://www.emirates247.com/polopoly_fs/1.734503.1729047406!/image/image.JPG" alt="Student Card">
+                </div>
+              </td>
+              <td>
+                <span class="cost-paid">AED 1.50-3.75</span>
+                <div style="font-size: 0.8rem; color: #9db2ff; margin-top: 5px;">per journey</div>
+              </td>
+              <td>
+                <span class="amount-saved">AED 1.50-3.75</span>
+                <span class="savings-badge">Save 50%</span>
+                <div style="font-size: 0.8rem; color: #9db2ff; margin-top: 5px;">per trip savings</div>
+              </td>
+            </tr>
+            <tr id="free-travel">
+              <td>
+                <div class="deal-name">People of Determination Card</div>
+                <div class="deal-description">Free travel on all public transport services</div>
+                <div class="deal-image-placeholder">
+                  <img src="https://images.unsplash.com/photo-1615506313305-e61daaa8cdcb?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8d2hlZWxjaGFpcnxlbnwwfHwwfHx8MA%3D%3D" alt="People of Determination Card">
+                </div>
+              </td>
+              <td>
+                <span class="cost-paid">AED 0</span>
+                <div style="font-size: 0.8rem; color: #9db2ff; margin-top: 5px;">completely free</div>
+              </td>
+              <td>
+                <span class="amount-saved">AED 20-40</span>
+                <span class="savings-badge">Save 100%</span>
+                <div style="font-size: 0.8rem; color: #9db2ff; margin-top: 5px;">daily savings</div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="deal-name">Monthly Zone Pass</div>
+                <div class="deal-description">Unlimited travel within selected zones for 30 days</div>
+                <div class="deal-image-placeholder">
+                  <img src="https://www.visitdubai.com/en/articles/www.visitdubai.com/-/media/gathercontent/article/g/guide-to-dubai-metro/fallback-image/guide-to-dubai-metro-hero-gettyimages.jpg?rev=f6da42f3feea47c7a3af7347e5e8dd90&cx=0.5&cy=0.43" alt="Monthly Pass">
+                </div>
+              </td>
+              <td>
+                <span class="cost-paid">AED 220-350</span>
+                <div style="font-size: 0.8rem; color: #9db2ff; margin-top: 5px;">per month</div>
+              </td>
+              <td>
+                <span class="amount-saved">AED 150-250</span>
+                <span class="savings-badge">Save 35%</span>
+                <div style="font-size: 0.8rem; color: #9db2ff; margin-top: 5px;">vs. daily fares</div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="deal-name">30-Minute Transfer Window</div>
+                <div class="deal-description">Free transfers between metro, bus & tram within 30 minutes</div>
+                <div class="deal-image-placeholder">
+                  <img src="https://mediaoffice.ae/-/media/2024/november/26-11/02/rta-public-bus2.jpg?h=4160&w=6240&hash=3168279AD49D1F59C0A6BF4AFAB1C5E9" alt="Transfer Window">
+                </div>
+              </td>
+              <td>
+                <span class="cost-paid">AED 3-7.50</span>
+                <div style="font-size: 0.8rem; color: #9db2ff; margin-top: 5px;">single journey fare</div>
+              </td>
+              <td>
+                <span class="amount-saved">AED 3-7.50</span>
+                <span class="savings-badge">Save 50%</span>
+                <div style="font-size: 0.8rem; color: #9db2ff; margin-top: 5px;">per transfer saved</div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="deal-name">Senior Citizen Card</div>
+                <div class="deal-description">50% discount for residents aged 60+</div>
+                <div class="deal-image-placeholder">
+                  <img src="https://smcesq.com/wp-content/uploads/2024/08/AdobeStock_291484944-scaled-1.jpeg" alt="Senior Citizen Card">
+                </div>
+              </td>
+              <td>
+                <span class="cost-paid">AED 1.50-3.75</span>
+                <div style="font-size: 0.8rem; color: #9db2ff; margin-top: 5px;">per journey</div>
+              </td>
+              <td>
+                <span class="amount-saved">AED 1.50-3.75</span>
+                <span class="savings-badge">Save 50%</span>
+                <div style="font-size: 0.8rem; color: #9db2ff; margin-top: 5px;">per trip savings</div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="deal-name">Annual Pass</div>
+                <div class="deal-description">Best value for daily commuters - unlimited travel for 365 days</div>
+                <div class="deal-image-placeholder">
+                  <img src="https://images.ctfassets.net/zoq5l15g49wj/blog-image-8062-en/ab4a9c6fb570fe5d8f67e41352af80d5/dubai_metro_blue_card_image.jpg " alt="Annual Pass">
+                </div>
+              </td>
+              <td>
+                <span class="cost-paid">AED 2,200-3,500</span>
+                <div style="font-size: 0.8rem; color: #9db2ff; margin-top: 5px;">per year</div>
+              </td>
+              <td>
+                <span class="amount-saved">AED 1,800-2,800</span>
+                <span class="savings-badge">Save 45%</span>
+                <div style="font-size: 0.8rem; color: #9db2ff; margin-top: 5px;">vs. monthly passes</div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="deal-name">Weekend Family Bundle</div>
+                <div class="deal-description">Special weekend rates for families traveling together</div>
+                <div class="deal-image-placeholder">
+                  <img src="https://news.hull.gov.uk/wp-content/uploads/2024/12/StageCoach_SHOT-4_001_On-Bus-Photography.jpg" alt="Family Bundle">
+                </div>
+              </td>
+              <td>
+                <span class="cost-paid">AED 50-80</span>
+                <div style="font-size: 0.8rem; color: #9db2ff; margin-top: 5px;">for family of 4</div>
+              </td>
+              <td>
+                <span class="amount-saved">AED 20-30</span>
+                <span class="savings-badge">Save 30%</span>
+                <div style="font-size: 0.8rem; color: #9db2ff; margin-top: 5px;">weekend savings</div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // =======================
+      // SEARCH / HIGHLIGHT LOGIC
+      // =======================
+      const searchInput = document.querySelector('.search-input');
+      const searchBtn = document.querySelector('.search-btn');
+
+      function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          mark.replaceWith(document.createTextNode(mark.textContent));
+        });
+        document.body.normalize(); 
+      }
+
+      function highlightMatches(node, regex) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = node.textContent;
+          let match, lastIndex = 0;
+          const frag = document.createDocumentFragment();
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) frag.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = match[0];
+            frag.appendChild(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) frag.appendChild(document.createTextNode(text.slice(lastIndex)));
+          if (frag.childNodes.length) node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === Node.ELEMENT_NODE && !['SCRIPT', 'STYLE', 'NOSCRIPT', 'MARK', 'INPUT', 'BUTTON'].includes(node.tagName)) {
+          Array.from(node.childNodes).forEach(child => highlightMatches(child, regex));
+        }
+      }
+
+      function searchPage(term) {
+        clearHighlights();
+        if (!term) return;
+        const regex = new RegExp(escapeRegex(term), 'gi');
+        highlightMatches(document.body, regex);
+        const first = document.querySelector('mark.search-highlight');
+        if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      if(searchInput && searchBtn) {
+        searchInput.addEventListener('input', e => searchPage(e.target.value.trim()));
+        searchBtn.addEventListener('click', () => searchPage(searchInput.value.trim()));
+      }
+    })();
+  </script>
+</body>
+
+</html>

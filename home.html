@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <title>Home</title>
+  <style>
+    mark.search-highlight {
+      background-color: #ffd54f;
+      /* bright yellow */
+      color: #000;
+      /* black text */
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: bold;
+      display: inline;
+      /* ensure multi-letter text is treated as a block */
+      line-height: inherit;
+      /* inherit from parent to prevent height collapse */
+    }
+
+
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      width: 100%;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .background-container {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .home-screen-back {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      z-index: 0;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.67);
+      z-index: 1;
+    }
+
+    /* NAV (non-fixed) - this is safe to copy/paste into other pages */
+    .nav-container {
+      position: relative;
+      /* not fixed/absolute */
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      /* centers the nav horizontally */
+      margin-top: 18px;
+      /* spacing from page top */
+      z-index: 4;
+      pointer-events: auto;
+    }
+
+    .nav-inner {
+      width: 88%;
+      max-width: 1100px;
+      position: relative;
+      /* contains the circle */
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 18px;
+    }
+
+    .nav-circle {
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 640px;
+      height: 160px;
+      border-radius: 50%;
+      border: 6px solid rgba(255, 255, 255, 0.12);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .nav {
+      position: relative;
+      width: 100%;
+      background: rgba(30, 30, 30, 0.85);
+      border-radius: 28px;
+      padding: 10px 18px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 3;
+      backdrop-filter: blur(3px);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2b9cff, #1557ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-weight: 600;
+      transition: background .18s, transform .12s, color .12s;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input {
+      width: 230px;
+      max-width: 39vw;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 0;
+      outline: none;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+    }
+
+    .search-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: grid;
+      place-items: center;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .text-box {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 88%;
+      max-width: 1100px;
+      z-index: 5;
+      color: white;
+      text-align: left;
+    }
+
+    .title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 5.2rem;
+      line-height: 0.95;
+      letter-spacing: -2px;
+      margin-bottom: 12px;
+      color: #fff;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+    }
+
+    .subtitle {
+      max-width: 760px;
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.5;
+      padding: 10px 0;
+    }
+
+    /* Carousel */
+    .cards-viewport {
+      position: absolute;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 1200px;
+      z-index: 6;
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45));
+      border-radius: 14px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .carousel {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 500ms ease;
+      will-change: transform;
+    }
+
+    .slide {
+      width: 100%;
+      flex: 0 0 100%;
+      display: flex;
+      gap: 12px;
+      padding: 8px 6px;
+      justify-content: space-between;
+    }
+
+    .card-link {
+      text-decoration: none;
+      color: inherit;
+      width: 100%;
+    }
+
+    .card {
+      flex: 0 0 calc((100% / 3) - 8px);
+      min-height: 120px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      padding: 12px;
+      color: #fff;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: transform .12s, box-shadow .12s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .card img {
+      width: 84px;
+      height: 66px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .card h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.25;
+    }
+
+    .carousel-controls {
+      position: absolute;
+      right: 12px;
+      top: 8px;
+      display: flex;
+      gap: 8px;
+      z-index: 8;
+    }
+
+    .btn {
+      border: 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.06);
+      color: white;
+    }
+
+    @media (max-width:900px) {
+      .title {
+        font-size: 3rem;
+      }
+
+      .nav-circle {
+        width: 420px;
+        height: 120px;
+        top: -18px;
+      }
+
+      .search-input {
+        display: none;
+      }
+    }
+
+    @media (max-width:640px) {
+      .title {
+        font-size: 2.1rem;
+      }
+
+      .slide {
+        gap: 8px;
+        flex-direction: column;
+      }
+
+      .card {
+        flex: 0 0 100%;
+      }
+
+      .cards-viewport {
+        bottom: 12px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="background-container">
+    <img class="home-screen-back"
+      src="https://admin.expatica.com/ae/wp-content/uploads/sites/15/2023/11/uae-transport-1536x1024.jpg"
+      alt="hero image">
+    <div class="overlay"></div>
+
+    <div class="nav-container" aria-hidden="false">
+      <div class="nav-inner">
+        <div class="nav-circle" aria-hidden="true"></div>
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+          <div class="nav-left">
+            <div class="logo">LOG</div>
+            <div class="nav-links" role="menubar" aria-label="Primary">
+              <a href="home.html">Home</a>
+              <a href="metro.html" role="menuitem">Metro</a>
+              <a href="taxi.html" role="menuitem">Taxi</a>
+              <a href="bus.html" role="menuitem">Bus</a>
+              <a href="deals.html" role="menuitem">Deals & Offers</a>
+            </div>
+          </div>
+          <div class="nav-search" role="search">
+            <input class="search-input" placeholder="Search transport topics..." aria-label="Search" />
+            <button class="search-btn" aria-label="Search button">🔍</button>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <div class="text-box">
+      <h1 class="title">Transportation in the UAE</h1>
+      <p class="subtitle">Welcome to UAE Transportation Hub, your guide to getting around the Emirates with ease.
+        From airports and metro lines to highways, taxis, and water transport, the UAE offers modern, efficient options
+        for every journey.</p>
+    </div>
+
+    <div class="cards-viewport" aria-label="Featured content cards">
+      <div class="carousel" id="carousel">
+        <div class="carousel-track" id="track">
+          <div class="slide" role="group" aria-label="Slide 1">
+            <a class="card-link" href="metro.html">
+              <article class="card">
+                <img
+                  src="https://www.timeoutdubai.com/cloud/timeoutdubai/2024/08/05/mavJDpdu-GNC5lagWkAARtSP-1200x900.jpg"
+                  alt="Card 1 image">
+                <div>
+                  <h4>Journey Calculator  </h4>
+                  <p>Plan your Metro journey instantly with our precision fare, stops, and time calculator.</p>
+                </div>
+              </article>
+            </a>
+
+            <a class="card-link" href="taxi.html">
+              <article class="card">
+                <img
+                  src="https://cdn.prod.website-files.com/656e39bd8b07a811ace24224/673c37803ac4bfdcd6e4a01b_tesla.jpg"
+                  alt="Card 2 image">
+                <div>
+                  <h4>UAE Taxi</h4>
+                  <p>Taxis in the UAE provide a fast and convenient way to travel anywhere in the city.</p>
+                </div>
+              </article>
+            </a>
+
+            <a class="card-link" href="bus.html">
+              <article class="card">
+                <img src="https://www.emirates247.com/polopoly_fs/1.733471.1721546910!/image/image.jpg"
+                  alt="Card 3 image">
+                <div>
+                  <h4>UAE Bus</h4>
+                  <p>The UAE’s buses offer a comfortable and efficient way to travel across cities</p>
+                </div>
+              </article>
+            </a>
+          </div>
+
+          <div class="slide" role="group" aria-label="Slide 2">
+            <a class="card-link" href="deals.html">
+              <article class="card">
+                <img
+                  src="https://www.shutterstock.com/image-vector/daily-deals-banner-template-design-600nw-2485939283.jpg"
+                  alt="Card 4 image">
+                <div>
+                  <h4>Delas&Offers</h4>
+                  <p>Your shortcut to unbeatable UAE transport deals — we find the savings for you.</p>
+                </div>
+              </article>
+            </a>
+
+            <a class="card-link" href="deals.html">
+              <article class="card">
+                <img
+                  src="https://img.freepik.com/free-vector/special-offer-modern-sale-banner-template_1017-20667.jpg?semt=ais_hybrid&w=740&q=80"
+                  alt="Card 5 image">
+                <div>
+                  <h4>Fare Calculator: Only Here</h4>
+                  <p>Explore our site's UAE Metro journey calculator. Click here and scroll to the bottom.</p>
+                </div>
+              </article>
+            </a>
+
+            <a class="card-link" href="metro.html">
+              <article class="card">
+                <img src="https://metrorailnews.in/wp-content/uploads/2019/09/Dubai-Metro.jpg" alt="Card 6 image">
+                <div>
+                  <h4>UAE Metro</h4>
+                  <p>Explore the UAE Metro — find out how surprisingly low fares can take you everywhere.</p>
+                </div>
+              </article>
+            </a>
+          </div>
+
+          <div class="slide" role="group" aria-label="Slide 3">
+            <a class="card-link" href="taxi.html">
+              <article class="card">
+                <img src="https://www.emirates247.com/polopoly_fs/1.735480.1731938626!/image/image.png" alt="Card 7 image">
+                <div>
+                  <h4>UAE Taxi: Comy Rides</h4>
+                  <p>Use a UAE taxi — an air‑cooled, no‑frills ride to your destination.</p>
+                </div>
+              </article>
+            </a>
+
+            <a class="card-link" href="bus.html">
+              <article class="card">
+                <img src="https://www.arabianbusiness.com/wp-content/uploads/sites/3/cloud/2021/09/14/HEBOpSbO-Electric-Buses-1-1.jpg" alt="Card 8 image">
+                <div>
+                  <h4>UAE Bus</h4>
+                  <p>Ride the UAE bus — an air‑conditioned, no‑fuss way to get around your community.</p>
+                </div>
+              </article>
+            </a>
+
+            <a class="card-link" href="deals.html">
+              <article class="card">
+                <img src="https://media.istockphoto.com/id/173250361/photo/hanging-deal-tags.jpg?s=612x612&w=0&k=20&c=PbXFMFxBxtA--LGTN2_i-aitscJBnmDw6JhJKt5TdQw=" alt="Card 9 image">
+                <div>
+                  <h4>Deals of a Lifetime</h4>
+                  <p>Discover new deals — everyday offers that keep your costs down on transport for you.</p>
+                </div>
+              </article>
+            </a>
+          </div>
+
+          <div class="slide" role="group" aria-label="Slide 4">
+            <a class="card-link" href="metro.html">
+              <article class="card">
+                <img src="https://cdn.wisemove.ae/image/blog/2492ab7478b803e4b0dd0652823924e1.webp" alt="Card 10 image">
+                <div>
+                  <h4>UAE Metro: Great Savings</h4>
+                  <p>Skip the pricey taxis — discover how the UAE Metro gets you around for far less.</p>
+                </div>
+              </article>
+            </a>
+
+            <a class="card-link" href="taxi.html">
+              <article class="card">
+                <img src="https://www.mediaoffice.ae/-/media/2022/april/07-04/04/gdmo3-p02-07-04-22.jpg?h=3712&w=5568&hash=A1DB8C5065350B6CD54154C6CDE3E4F9" alt="Card 11 image">
+                <div>
+                  <h4>UAE Taxi: No-Fuss Travel</h4>
+                  <p>Take a UAE taxi — a direct, easy ride that gets you where you need to go.</p>
+                </div>
+              </article>
+            </a>
+
+            <a class="card-link" href="metro.html">
+              <article class="card">
+                <img src="https://assets.bizclikmedia.net/1200/391f45e7b36f3022c95ba80a36309ceb:8fc7b96eb8b38338771a167a796afa65/main1004-scaled.jpg" alt="Card 12 image">
+                <div>
+                  <h4>UAE Metro: Efficiency</h4>
+                  <p>Use the UAE Metro — a clean, efficient route through the heart of the city.</p>
+                </div>
+              </article>
+            </a>
+          </div>
+        </div>
+
+        <div class="carousel-controls" aria-hidden="false">
+          <button class="btn" id="prevBtn" aria-label="Previous slide">◀</button>
+          <button class="btn" id="nextBtn" aria-label="Next slide">▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // =======================
+      // CAROUSEL
+      // =======================
+      const track = document.getElementById('track');
+      const carousel = document.getElementById('carousel');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      let slides = Array.from(track.children);
+
+      // Clone first and last for seamless looping
+      const firstClone = slides[0].cloneNode(true);
+      const lastClone = slides[slides.length - 1].cloneNode(true);
+      firstClone.dataset.clone = 'first';
+      lastClone.dataset.clone = 'last';
+      track.appendChild(firstClone);
+      track.insertBefore(lastClone, track.firstChild);
+
+      slides = Array.from(track.children);
+      let currentIndex = 1;
+
+      function setTransition(on) { track.style.transition = on ? 'transform 500ms ease' : 'none'; }
+      function updatePosition(animate = true) {
+        setTransition(animate);
+        track.style.transform = `translateX(${-currentIndex * 100}%)`;
+        if (!animate) track.getBoundingClientRect();
+      }
+      function goToIndex(idx, animate = true) { currentIndex = idx; updatePosition(animate); }
+      function next() { goToIndex(currentIndex + 1, true); }
+      function prev() { goToIndex(currentIndex - 1, true); }
+
+      track.addEventListener('transitionend', () => {
+        if (slides[currentIndex].dataset.clone === 'first') { currentIndex = 1; updatePosition(false); }
+        if (slides[currentIndex].dataset.clone === 'last') { currentIndex = slides.length - 2; updatePosition(false); }
+      });
+
+      let interval = null;
+      const ROTATE_MS = 8000;
+      function startAuto() { stopAuto(); interval = setInterval(next, ROTATE_MS); }
+      function stopAuto() { if (interval) clearInterval(interval); interval = null; }
+
+      nextBtn.addEventListener('click', () => { next(); startAuto(); });
+      prevBtn.addEventListener('click', () => { prev(); startAuto(); });
+      carousel.addEventListener('mouseenter', stopAuto);
+      carousel.addEventListener('mouseleave', startAuto);
+      window.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { next(); startAuto(); } if (e.key === 'ArrowLeft') { prev(); startAuto(); } });
+
+      updatePosition(false);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) startAuto();
+
+
+      // =======================
+      // SEARCH / HIGHLIGHT FIX
+      // =======================
+      const searchInput = document.querySelector('.search-input');
+      const searchBtn = document.querySelector('.search-btn');
+
+      function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          mark.replaceWith(document.createTextNode(mark.textContent));
+        });
+        // FIX IS HERE: Merge the text nodes back together
+        document.body.normalize(); 
+      }
+
+      // Recursive highlight function
+      function highlightMatches(node, regex) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = node.textContent;
+          let match, lastIndex = 0;
+          const frag = document.createDocumentFragment();
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) frag.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = match[0];
+            frag.appendChild(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) frag.appendChild(document.createTextNode(text.slice(lastIndex)));
+          if (frag.childNodes.length) node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === Node.ELEMENT_NODE && !['SCRIPT', 'STYLE', 'NOSCRIPT', 'MARK', 'INPUT', 'BUTTON'].includes(node.tagName)) {
+          // Use Array.from to create a static copy, preventing infinite loops if DOM changes
+          Array.from(node.childNodes).forEach(child => highlightMatches(child, regex));
+        }
+      }
+
+      function searchPage(term) {
+        clearHighlights();
+        if (!term) return;
+        const regex = new RegExp(escapeRegex(term), 'gi');
+        highlightMatches(document.body, regex);
+        const first = document.querySelector('mark.search-highlight');
+        if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      searchInput.addEventListener('input', e => searchPage(e.target.value.trim()));
+      searchBtn.addEventListener('click', () => searchPage(searchInput.value.trim()));
+
+    })();
+
+  </script>
+
+</body>
+
+</html>

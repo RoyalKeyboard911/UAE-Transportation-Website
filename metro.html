@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secondary Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  
+  <style>
+    .metro-section-glass {
+      font-family: 'Segoe UI', sans-serif;
+      color: #eaeaea;
+      padding-bottom: 60px;
+    }
+
+    /* HERO */
+    .metro-section-glass .metro-hero-glass {
+      position: relative;
+      height: 350px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 0 auto 60px;
+      max-width: 1200px;
+    }
+
+    .metro-section-glass .metro-hero-glass img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(85%); /* Darker for dark mode */
+    }
+
+    .metro-section-glass .metro-hero-text {
+      position: absolute;
+      bottom: 40px;
+      left: 50px;
+    }
+
+    .metro-section-glass .metro-hero-text h1 {
+      font-size: 48px;
+      margin: 0;
+      color: white;
+    }
+
+    .metro-section-glass .metro-hero-text p {
+      font-size: 20px;
+      margin-top: 8px;
+      color: #ddd;
+    }
+
+    /* GLASS CARDS */
+    .metro-section-glass .metro-cards {
+      display: flex;
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+    }
+
+    .metro-section-glass .metro-card-glass img,
+    .metro-section-glass .metro-hero-glass img {
+      width: 100%;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .metro-section-glass .metro-card-glass {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.4); /* Darkened glass */
+      backdrop-filter: blur(18px) saturate(180%);
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform .4s ease, box-shadow .4s ease;
+    }
+
+    .metro-section-glass .metro-card-glass:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+    }
+
+    .metro-section-glass .metro-card-glass img {
+      width: 100%;
+      border-radius: 14px;
+      margin-bottom: 15px;
+    }
+
+    /* EXTRA INFO */
+    .metro-section-glass .metro-info-glass {
+      max-width: 1100px;
+      margin: 0 auto 60px;
+      padding: 25px;
+      background: rgba(0, 0, 0, 0.3); /* Darkened */
+      border-radius: 18px;
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .metro-section-glass .metro-info-glass h2 {
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    .metro-section-glass .metro-info-glass p {
+      color: #dcdcdc;
+      line-height: 1.7;
+    }
+
+    /* TABLE */
+    .metro-section-glass .metro-table-title-glass {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: white;
+    }
+
+    .metro-section-glass .metro-table-glass {
+      width: 90%;
+      max-width: 1000px;
+      margin: 0 auto 20px;
+      border-collapse: collapse;
+      background: rgba(0, 0, 0, 0.3); /* Darkened */
+      border-radius: 18px;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .metro-section-glass .metro-table-glass th {
+      padding: 15px;
+      font-size: 18px;
+      color: white;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .metro-section-glass .metro-table-glass td {
+      padding: 15px;
+      color: #eaeaea;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .metro-section-glass .metro-table-glass tr:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .metro-section-glass .metro-table-desc-glass {
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+      font-size: 17px;
+      color: #dcdcdc;
+    }
+
+    .calculator {
+      background: #0a0a0a; /* True dark background */
+      color: #fff;
+      padding: 60px 5%;
+      border-radius: 40px;
+      max-width: 1000px;
+      margin: 40px auto;
+      border: 1px solid #222;
+    }
+
+    .calc-header { text-align: center; margin-bottom: 30px; }
+    .calc-header h2 { font-size: 2.5rem; font-weight: 800; color: #fff; }
+    .calc-header p { color: #888; }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #eee; }
+    .form-group select {
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      border: 2px solid #333;
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .calc-btn {
+      width: 100%;
+      padding: 18px;
+      background: #e50914;
+      color: #fff;
+      border: none;
+      border-radius: 15px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .calc-btn:hover { background: #ff1f2c; }
+
+    .output-box {
+      margin-top: 30px;
+      background: #111; /* Dark output box */
+      color: #fff;
+      border-radius: 20px;
+      padding: 25px;
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      text-align: center;
+      border: 2px solid #333;
+    }
+
+    .stat h4 { font-size: 0.8rem; color: #888; text-transform: uppercase; }
+    .stat span { font-size: 2rem; font-weight: 800; display: block; color: #00bfff; }
+    .stat small { font-weight: 600; color: #00bfff; }
+
+    .transfer-msg {
+      grid-column: span 4;
+      color: #e50914;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding-top: 10px;
+      border-top: 1px solid #222;
+    }
+
+    @media (max-width: 768px) {
+      .calc-grid, .output-box { grid-template-columns: 1fr; }
+      .transfer-msg { grid-column: span 1; }
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background-color: #000000;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* --- SEARCH HIGHLIGHT STYLE --- */
+    mark.search-highlight {
+      background-color: #dcd337;
+      color: #000;
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: bold;
+      display: inline;
+      line-height: inherit;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), url("https://www.systra.com/wp-content/uploads/2020/07/13-dubai-2380x1210.jpg");
+      background-size: cover;
+      background-attachment: fixed;
+      font-family: 'Poppins', sans-serif;
+      color: #ffffff;
+    }
+
+    /* NAV BAR */
+    .nav-container {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 18px;
+      z-index: 10;
+    }
+
+    .nav-inner {
+      width: 88%;
+      max-width: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 18px;
+    }
+
+    .nav {
+      position: relative;
+      width: 100%;
+      background: rgba(15, 15, 15, 0.9); /* Darker Nav */
+      border-radius: 28px;
+      padding: 10px 18px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-weight: 600;
+      transition: background .18s, transform .12s, color .12s;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-2px); }
+
+    .search-input {
+      width: 230px;
+      max-width: 39vw;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 0;
+      outline: none;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2b9cff, #1557ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    @media (max-width:900px) {
+      .nav-inner { flex-direction: column; gap: 10px; }
+      .search-input { display: none; }
+    }
+  </style>
+</head>
+
+<body> 
+  <div class="nav-container">
+    <div class="nav-inner">
+      <nav class="nav">
+        <div class="nav-left" style="display: flex; align-items: center; gap: 12px;">
+          <div class="logo">LOG</div>
+          <div class="nav-links"> 
+            <a href="home.html">Home</a> 
+            <a href="metro.html">Metro</a> 
+            <a href="taxi.html">Taxi</a> 
+            <a href="bus.html">Bus</a> 
+            <a href="deals.html">Deals & Offers</a> 
+          </div>
+        </div>
+        <div class="nav-search">
+            <input class="search-input" placeholder="Search transport topics..." />
+            <button class="search-btn" style="width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0,0,0,0.4); color: white; cursor: pointer;">🔍</button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <section class="metro-section-glass">
+    <div class="metro-hero-glass">
+      <img src="https://www.systra.com/wp-content/uploads/2020/07/13-dubai-2380x1210.jpg" alt="Dubai Metro">
+      <div class="metro-hero-text">
+        <h1>Dubai Metro</h1>
+        <p>Minimal. Modern. Fully Automated.</p>
+      </div>
+    </div>
+
+    <div class="metro-cards">
+      <div class="metro-card-glass">
+        <img src="https://cdn.wisemove.ae/image/blog/2492ab7478b803e4b0dd0652823924e1.webp">
+        <h2>Seamless Travel</h2>
+        <p>The Metro connects Dubai’s most important districts with fast, driverless trains and climate‑controlled stations.</p>
+      </div>
+      <div class="metro-card-glass">
+        <img src="https://fnst.axflare.com/news/img/JPEG/kYXpzfpPEK.jpeg">
+        <h2>Nol Smart System</h2>
+        <p>Tap in, tap out. The Nol card calculates fares automatically and enables smooth transfers across all RTA services.</p>
+      </div>
+      <div class="metro-card-glass">
+        <img src="https://cloudfront-eu-central-1.images.arcpublishing.com/thenational/GD5XZODXVDBE4KLZLOBD22HZIE.jpg">
+        <h2>Eco‑Friendly</h2>
+        <p>Electric, efficient, and sustainable — the Metro reduces congestion and supports Dubai’s clean mobility vision.</p>
+      </div>
+    </div>
+
+    <div class="metro-info-glass">
+      <h2>Why the Dubai Metro Stands Out</h2>
+      <p> Imagine a city where the future arrives every few minutes. With over 90 km of track and a world-class automation system, the Dubai Metro is more than just a train—it is the pulse of the UAE. This driverless marvel represents the country’s transition from a desert landscape to a global hub of innovation.</p>
+    </div>
+
+    <h2 class="metro-table-title-glass">Metro Pricing System</h2>
+    <table class="metro-table-glass">
+      <tr><th>Zones</th><th>Silver</th><th>Gold</th><th>Red Ticket</th></tr>
+      <tr><td>1 Zone</td><td>AED 3.00</td><td>AED 6.00</td><td>AED 4.00</td></tr>
+      <tr><td>2 Zones</td><td>AED 5.00</td><td>AED 10.00</td><td>AED 6.00</td></tr>
+      <tr><td>3+ Zones</td><td>AED 7.50</td><td>AED 15.00</td><td>AED 8.50</td></tr>
+    </table>
+    <p class="metro-table-desc-glass">Fares are calculated based on zones crossed. Transfers within 30 minutes count as a single journey.</p>
+  </section>
+  
+  <section class="calculator">
+    <div class="calc-header">
+      <h2>Metro Journey Calculator</h2>
+      <p>Official 2026 Fare & Time Estimates (Red & Green Lines)</p>
+    </div>
+    <div class="calc-grid">
+      <div class="form-group"><label>From Station</label><select id="startStation"></select></div>
+      <div class="form-group"><label>To Station</label><select id="endStation"></select></div>
+    </div>
+    <button class="calc-btn" onclick="calculateMetro()">Calculate Journey</button>
+    <div id="result-box" class="output-box">
+      <div class="stat"><h4>Silver Fare</h4><span id="fareVal">0</span> <small>AED</small></div>
+      <div class="stat"><h4>Gold Fare</h4><span id="goldFareVal">0</span> <small>AED</small></div>
+      <div class="stat"><h4>Total Stops</h4><span id="stopsVal">0</span></div>
+      <div class="stat"><h4>Est. Time</h4><span id="timeVal">0</span> <small>Mins</small></div>
+      <div id="transferNote" class="transfer-msg">* Includes Transfer at Union/BurJuman (+7 mins)</div>
+    </div>
+  </section>
+
+  <script>
+    const metroData = [
+      { n: "Centrepoint", l: "R", z: 5, i: 0 }, { n: "Emirates", l: "R", z: 5, i: 1 },
+      { n: "Airport T3", l: "R", z: 5, i: 2 }, { n: "Airport T1", l: "R", z: 5, i: 3 },
+      { n: "GGICO", l: "R", z: 5, i: 4 }, { n: "City Centre Deira", l: "R", z: 5, i: 5 },
+      { n: "Al Rigga", l: "R", z: 5, i: 6 }, { n: "Union (Red)", l: "R", z: 5, i: 7, t: true },
+      { n: "BurJuman (Red)", l: "R", z: 5, i: 8, t: true }, { n: "ADCB", l: "R", z: 6, i: 9 },
+      { n: "Max", l: "R", z: 6, i: 10 }, { n: "World Trade Centre", l: "R", z: 6, i: 11 },
+      { n: "Emirates Towers", l: "R", z: 6, i: 12 }, { n: "Financial Centre", l: "R", z: 6, i: 13 },
+      { n: "Burj Khalifa / Dubai Mall", l: "R", z: 6, i: 14 }, { n: "Business Bay", l: "R", z: 6, i: 15 },
+      { n: "Onpassive", l: "R", z: 2, i: 16 }, { n: "Equiti", l: "R", z: 2, i: 17 },
+      { n: "Mall of the Emirates", l: "R", z: 2, i: 18 }, { n: "Mashreq", l: "R", z: 2, i: 19 },
+      { n: "Internet City", l: "R", z: 2, i: 20 }, { n: "Al Khail", l: "R", z: 2, i: 21 },
+      { n: "Sobha Realty", l: "R", z: 2, i: 22 }, { n: "DMCC", l: "R", z: 2, i: 23 },
+      { n: "Jebel Ali", l: "R", z: 1, i: 24 }, { n: "Expo 2020", l: "R", z: 1, i: 30 },
+      { n: "Etisalat", l: "G", z: 5, i: 0 }, { n: "Al Qusais", l: "G", z: 5, i: 1 },
+      { n: "Stadium", l: "G", z: 5, i: 4 }, { n: "Union (Green)", l: "G", z: 5, i: 9, t: true },
+      { n: "Gold Souq", l: "G", z: 5, i: 11 }, { n: "Al Ghubaiba", l: "G", z: 6, i: 13 },
+      { n: "BurJuman (Green)", l: "G", z: 6, i: 15, t: true }, { n: "Creek", l: "G", z: 6, i: 19 }
+    ];
+
+    const startDropdown = document.getElementById('startStation');
+    const endDropdown = document.getElementById('endStation');
+
+    metroData.forEach((st, index) => {
+        let text = `(${st.l}) ${st.n}`;
+        startDropdown.add(new Option(text, index));
+        endDropdown.add(new Option(text, index));
+    });
+
+    function calculateMetro() {
+        const s = metroData[startDropdown.value];
+        const e = metroData[endDropdown.value];
+        let stops = 0, isTransfer = s.l !== e.l;
+
+        if (!isTransfer) {
+            stops = Math.abs(s.i - e.i);
+        } else {
+            let viaUnion = (s.l === 'R' ? Math.abs(s.i - 7) : Math.abs(s.i - 9)) + (e.l === 'R' ? Math.abs(e.i - 7) : Math.abs(e.i - 9));
+            let viaBurj = (s.l === 'R' ? Math.abs(s.i - 8) : Math.abs(s.i - 15)) + (e.l === 'R' ? Math.abs(e.i - 8) : Math.abs(e.i - 15));
+            stops = Math.min(viaUnion, viaBurj);
+        }
+
+        let estTime = Math.ceil(stops * 3.8) + (isTransfer ? 7 : 0);
+        const zMap = { 1: 1, 2: 2, 6: 3, 5: 4 };
+        const zDist = Math.abs(zMap[s.z] - zMap[e.z]);
+        let fare = (zDist === 0) ? 3 : (zDist === 1 ? 5 : 7.5);
+
+        document.getElementById('fareVal').innerText = fare.toFixed(2);
+        document.getElementById('goldFareVal').innerText = (fare * 2).toFixed(2);
+        document.getElementById('stopsVal').innerText = stops;
+        document.getElementById('timeVal').innerText = (stops === 0) ? 0 : estTime;
+        document.getElementById('result-box').style.display = "grid";
+        document.getElementById('transferNote').style.display = isTransfer ? "block" : "none";
+    }
+
+    (function () {
+      const searchInput = document.querySelector('.search-input');
+      const searchBtn = document.querySelector('.search-btn');
+      function clearHighlights() {
+        document.querySelectorAll('mark.search-highlight').forEach(mark => {
+          mark.replaceWith(document.createTextNode(mark.textContent));
+        });
+        document.body.normalize(); 
+      }
+      function highlightMatches(node, regex) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = node.textContent;
+          let match, lastIndex = 0;
+          const frag = document.createDocumentFragment();
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) frag.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-highlight';
+            mark.textContent = match[0];
+            frag.appendChild(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) frag.appendChild(document.createTextNode(text.slice(lastIndex)));
+          if (frag.childNodes.length) node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === Node.ELEMENT_NODE && !['SCRIPT', 'STYLE', 'MARK'].includes(node.tagName)) {
+          Array.from(node.childNodes).forEach(child => highlightMatches(child, regex));
+        }
+      }
+      function searchPage(term) {
+        clearHighlights();
+        if (!term) return;
+        const regex = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+        highlightMatches(document.body, regex);
+      }
+      if(searchInput && searchBtn) {
+        searchInput.addEventListener('input', e => searchPage(e.target.value.trim()));
+      }
+    })();
+  </script>
+</body>
+</html>
